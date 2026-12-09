@@ -5,25 +5,34 @@ pipeline {
     stages {
         stage('Checkout') {
             steps {
-                echo 'Source code checked out from GitHub'
+                echo 'GitHub checkout successful'
             }
         }
 
         stage('Build') {
             steps {
-                bat 'mvnw.cmd -B clean compile'
+                bat '''
+                set "PATH=%PATH%;C:\\Windows\\System32\\WindowsPowerShell\\v1.0"
+                mvnw.cmd -B clean compile
+                '''
             }
         }
 
         stage('Test') {
             steps {
-                bat 'mvnw.cmd -B test'
+                bat '''
+                set "PATH=%PATH%;C:\\Windows\\System32\\WindowsPowerShell\\v1.0"
+                mvnw.cmd -B test
+                '''
             }
         }
 
         stage('Package') {
             steps {
-                bat 'mvnw.cmd -B package'
+                bat '''
+                set "PATH=%PATH%;C:\\Windows\\System32\\WindowsPowerShell\\v1.0"
+                mvnw.cmd -B package
+                '''
             }
         }
     }
