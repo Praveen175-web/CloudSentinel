@@ -2,6 +2,10 @@
 pipeline {
     agent any
 
+    environment {
+        JWT_SECRET = credentials('jwt-secret')
+    }
+
     stages {
         stage('Checkout') {
             steps {
@@ -12,7 +16,6 @@ pipeline {
         stage('Build') {
             steps {
                 bat '''
-                set "PATH=%PATH%;C:\\Windows\\System32\\WindowsPowerShell\\v1.0"
                 mvnw.cmd -B clean compile
                 '''
             }
@@ -21,7 +24,6 @@ pipeline {
         stage('Test') {
             steps {
                 bat '''
-                set "PATH=%PATH%;C:\\Windows\\System32\\WindowsPowerShell\\v1.0"
                 mvnw.cmd -B test
                 '''
             }
@@ -30,7 +32,6 @@ pipeline {
         stage('Package') {
             steps {
                 bat '''
-                set "PATH=%PATH%;C:\\Windows\\System32\\WindowsPowerShell\\v1.0"
                 mvnw.cmd -B package
                 '''
             }
