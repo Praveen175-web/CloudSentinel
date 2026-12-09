@@ -1,0 +1,256 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>CloudSentinel</title>
+    <link rel="stylesheet" href="/css/dashboard.css">
+</head>
+<body>
+
+<!-- NAVBAR -->
+<nav class="dashboard-navbar">
+    <div class="dashboard-nav-container">
+        <a class="dashboard-brand" href="/">
+            <div class="dashboard-brand-mark">CS</div>
+            <div class="dashboard-brand-name">Cloud<span>Sentinel</span></div>
+        </a>
+
+        <div class="dashboard-nav-right">
+            <button class="dashboard-nav-link" type="button">Projects</button>
+            <button class="dashboard-nav-link" type="button">Activity</button>
+            <button class="dashboard-nav-link" type="button">Settings</button>
+
+            <div class="dashboard-user">
+                <div class="user-avatar" id="userAvatar">U</div>
+                <div class="user-details">
+                    <span class="user-name" id="userName">User</span>
+                    <span class="user-email" id="userEmail">user@example.com</span>
+                </div>
+                <button class="logout-button" id="logoutButton" type="button">Log out</button>
+            </div>
+        </div>
+    </div>
+</nav>
+
+<!-- MAIN -->
+<main class="dashboard-main">
+    <div class="dashboard-container">
+
+        <!-- HEADER -->
+        <header class="dashboard-header">
+            <div>
+                <div class="dashboard-eyebrow">
+                    <span class="dashboard-eyebrow-dot"></span>
+                    Security overview
+                </div>
+                <h1>Your security <span>dashboard</span></h1>
+                <p class="dashboard-description">
+                    Review the status of your protection checks, follow each project through
+                    the security workflow, and see recent activity in one place.
+                </p>
+            </div>
+            <div class="dashboard-actions">
+                <button class="secondary-dashboard-button" type="button">Export report</button>
+                <button class="primary-dashboard-button" type="button">New scan</button>
+            </div>
+        </header>
+
+        <!-- SECURITY STATUS -->
+        <section class="security-status">
+            <div class="security-status-top">
+                <div class="status-title">
+                    <div class="status-icon">SS</div>
+                    <div>
+                        <small>Security status</small>
+                        <h2>Account protection</h2>
+                    </div>
+                </div>
+                <div class="system-ready"><span></span>System ready</div>
+            </div>
+
+            <div class="security-checks">
+                <div class="security-check">
+                    <div class="security-check-label">Authentication</div>
+                    <div class="security-check-value">
+                        <div class="check-icon check-success">&#10003;</div> Active
+                    </div>
+                    <div class="security-check-description">JWT login enabled</div>
+                </div>
+                <div class="security-check">
+                    <div class="security-check-label">Access control</div>
+                    <div class="security-check-value">
+                        <div class="check-icon check-success">&#10003;</div> Active
+                    </div>
+                    <div class="security-check-description">Role-based access</div>
+                </div>
+                <div class="security-check">
+                    <div class="security-check-label">Session</div>
+                    <div class="security-check-value">
+                        <div class="check-icon check-success">&#10003;</div> Stateless
+                    </div>
+                    <div class="security-check-description">Token per request</div>
+                </div>
+                <div class="security-check">
+                    <div class="security-check-label">Scans</div>
+                    <div class="security-check-value">
+                        <div class="check-icon check-pending">&ndash;</div> Not run
+                    </div>
+                    <div class="security-check-description">Run your first scan</div>
+                </div>
+            </div>
+        </section>
+
+        <!-- WORKFLOW -->
+        <section class="dashboard-section">
+            <div class="section-heading">
+                <div class="section-heading-left">
+                    <small>Workflow</small>
+                    <h2>Security workflow</h2>
+                    <p>The path every project follows from setup to monitoring.</p>
+                </div>
+            </div>
+
+            <div class="workflow-panel">
+                <div class="workflow">
+                    <div class="workflow-step active">
+                        <div class="workflow-step-number">Step 1</div>
+                        <div class="workflow-step-icon">AD</div>
+                        <strong>Add project</strong>
+                        <span>Connect your app</span>
+                    </div>
+                    <div class="workflow-arrow">&rarr;</div>
+                    <div class="workflow-step">
+                        <div class="workflow-step-number">Step 2</div>
+                        <div class="workflow-step-icon">SC</div>
+                        <strong>Scan</strong>
+                        <span>Find weak spots</span>
+                    </div>
+                    <div class="workflow-arrow">&rarr;</div>
+                    <div class="workflow-step">
+                        <div class="workflow-step-number">Step 3</div>
+                        <div class="workflow-step-icon">RV</div>
+                        <strong>Review</strong>
+                        <span>Check findings</span>
+                    </div>
+                    <div class="workflow-arrow">&rarr;</div>
+                    <div class="workflow-step">
+                        <div class="workflow-step-number">Step 4</div>
+                        <div class="workflow-step-icon">FX</div>
+                        <strong>Fix</strong>
+                        <span>Resolve issues</span>
+                    </div>
+                    <div class="workflow-arrow">&rarr;</div>
+                    <div class="workflow-step">
+                        <div class="workflow-step-number">Step 5</div>
+                        <div class="workflow-step-icon">MN</div>
+                        <strong>Monitor</strong>
+                        <span>Stay protected</span>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- PROJECTS -->
+        <section class="dashboard-section">
+            <div class="section-heading">
+                <div class="section-heading-left">
+                    <small>Projects</small>
+                    <h2>Your projects</h2>
+                    <p>Projects you add will appear here.</p>
+                </div>
+            </div>
+
+            <div class="project-panel">
+                <div class="empty-state">
+                    <div class="empty-icon">+</div>
+                    <h3>No projects yet</h3>
+                    <p>Add your first project to start scanning it for security issues.</p>
+                    <button class="empty-state-button" type="button">Add project</button>
+                </div>
+            </div>
+        </section>
+
+        <!-- ACTIVITY -->
+        <section class="dashboard-section">
+            <div class="section-heading">
+                <div class="section-heading-left">
+                    <small>Activity</small>
+                    <h2>Recent activity</h2>
+                    <p>Scans, logins, and changes to your account.</p>
+                </div>
+            </div>
+
+            <div class="activity-panel">
+                <div class="activity-empty">
+                    <div class="activity-empty-content">
+                        <h3>Nothing to show yet</h3>
+                        <p>Activity appears here after your first scan.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- INFO CARDS -->
+        <section class="info-grid">
+            <div class="info-card">
+                <div class="info-card-top">
+                    <div class="info-card-icon">AU</div>
+                    <div class="info-card-label">Authentication</div>
+                </div>
+                <h3>Secure sign-in</h3>
+                <p>Your session uses a signed token, so each request is checked before it reaches protected data.</p>
+                <div class="info-card-line"></div>
+                <a class="info-card-link" href="#">Learn more <span>&rarr;</span></a>
+            </div>
+
+            <div class="info-card">
+                <div class="info-card-top">
+                    <div class="info-card-icon">AC</div>
+                    <div class="info-card-label">Access</div>
+                </div>
+                <h3>Role-based access</h3>
+                <p>Admins and regular users see only the pages and actions their role allows.</p>
+                <div class="info-card-line"></div>
+                <a class="info-card-link" href="#">Learn more <span>&rarr;</span></a>
+            </div>
+        </section>
+
+    </div>
+</main>
+
+<!-- FOOTER -->
+<footer class="dashboard-footer">
+    <div class="dashboard-footer-brand">CloudSentinel</div>
+    <div class="dashboard-footer-links">
+        <a href="#">Privacy</a>
+        <a href="#">Terms</a>
+        <a href="#">Support</a>
+    </div>
+</footer>
+
+<script>
+    // Show the signed-in user and handle logout.
+    // Assumes your login stores the JWT in localStorage under "token".
+    (function () {
+        var token = null;
+        try { token = localStorage.getItem("token"); } catch (e) {}
+
+        if (token) {
+            try {
+                var payload = JSON.parse(atob(token.split(".")[1].replace(/-/g, "+").replace(/_/g, "/")));
+                var name = payload.name || payload.sub || "User";
+                document.getElementById("userName").textContent = name;
+                document.getElementById("userEmail").textContent = payload.email || payload.sub || "";
+                document.getElementById("userAvatar").textContent = name.charAt(0).toUpperCase();
+            } catch (e) { /* token not readable; keep defaults */ }
+        }
+
+        document.getElementById("logoutButton").addEventListener("click", function () {
+            try { localStorage.removeItem("token"); } catch (e) {}
+            window.location.href = "/";
+        });
+    })();
+</script>
+</body>
+</html>
