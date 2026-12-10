@@ -5,34 +5,95 @@ pipeline {
     environment {
         JAVA_HOME = 'C:\\Program Files\\Java\\jdk-26.0.1'
         MAVEN_HOME = 'C:\\Users\\prave\\Apache\\apache-maven-3.9.11'
+
         PATH = "C:\\Users\\prave\\Apache\\apache-maven-3.9.11\\bin;C:\\Program Files\\Java\\jdk-26.0.1\\bin;${env.PATH}"
+    }
+
+    options {
+        timestamps()
     }
 
     stages {
 
+        stage('GitHub Checkout') {
+            steps {
+                echo 'Checking out CloudSentinel source code'
+                checkout scm
+            }
+        }
+
         stage('Verify Tools') {
             steps {
+                echo 'Checking Java version'
                 bat 'java -version'
+
+                echo 'Checking Maven version'
                 bat 'mvn -version'
             }
         }
 
-        stage('Build') {
+        stage('Compile') {
             steps {
+                echo 'Compiling CloudSentinel'
                 bat 'mvn clean compile'
             }
         }
 
         stage('Test') {
             steps {
-                bat 'mvn test'
+                echo 'Running CloudSentinel tests'
+
+                withCredentials([
+                    string(
+                        credentialsId: 'jwt-secret',
+                        variable: 'JWT_SECRET'
+                    )
+                ]) {
+                    bat 'mvn test'
+                }
+            }
+            post {
+                always {
+                    junit(
+                        testResults: 'target/surefire-reports/*.xml',
+                        allowEmptyResults: true
+                    )
+                }
             }
         }
 
         stage('Package') {
             steps {
-                bat 'mvn package'
+                echo 'Packaging CloudSentinel JAR'
+
+                withCredentials([
+                    string(
+                        credentialsId: 'jwt-secret',
+                        variable: 'JWT_SECRET'
+                    )
+                ]) {
+                    bat 'mvn package'
+                }
+
+                archiveArtifacts(
+                    artifacts: 'target/*.jar',
+                    fingerprint: true
+                )
             }
+        }
+    }
+
+    post {
+        success {
+            echo 'CloudSentinel CI/CD Pipeline Completed Successfully!'
+        }
+
+        failure {
+            echo 'CloudSentinel CI/CD Pipeline Failed. Check Console Output.'
+        }
+
+        always {
+            echo 'Jenkins Pipeline Execution Finished'
         }
     }
 }
