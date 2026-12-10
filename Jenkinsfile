@@ -1,52 +1,31 @@
-
 pipeline {
     agent any
 
-    environment {
-        JWT_SECRET = credentials('jwt-secret')
-    }
-
     stages {
+
         stage('Checkout') {
             steps {
-                echo 'GitHub checkout successful'
+                git branch: 'main',
+                    url: 'YOUR_GITHUB_REPOSITORY_URL'
             }
         }
 
         stage('Build') {
             steps {
-                bat '''
-                set "PATH=%PATH%;C:\\Windows\\System32\\WindowsPowerShell\\v1.0"
-                mvnw.cmd -B clean compile
-                '''
+                bat 'mvn clean compile'
             }
         }
 
         stage('Test') {
             steps {
-                bat '''
-                set "PATH=%PATH%;C:\\Windows\\System32\\WindowsPowerShell\\v1.0"
-                mvnw.cmd -B test
-                '''
+                bat 'mvn test'
             }
         }
 
         stage('Package') {
             steps {
-                bat '''
-                set "PATH=%PATH%;C:\\Windows\\System32\\WindowsPowerShell\\v1.0"
-                mvnw.cmd -B package
-                '''
+                bat 'mvn package'
             }
-        }
-    }
-
-    post {
-        success {
-            echo 'CloudSentinel Build Successful!'
-        }
-        failure {
-            echo 'CloudSentinel Build Failed!'
         }
     }
 }
