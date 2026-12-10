@@ -52,6 +52,7 @@ pipeline {
                     bat 'mvn test'
                 }
             }
+
             post {
                 always {
                     junit(
@@ -79,6 +80,20 @@ pipeline {
                     artifacts: 'target/*.jar',
                     fingerprint: true
                 )
+            }
+        }
+
+        stage('Docker Build') {
+            steps {
+                echo 'Checking Docker connection'
+
+                bat 'docker version'
+
+                echo 'Building CloudSentinel Docker image'
+
+                bat 'docker build -t cloudsentinel:latest .'
+
+                echo 'CloudSentinel Docker image build completed'
             }
         }
     }
