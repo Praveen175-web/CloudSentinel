@@ -6,7 +6,9 @@ pipeline {
         JAVA_HOME = 'C:\\Program Files\\Java\\jdk-26.0.1'
         MAVEN_HOME = 'C:\\Users\\prave\\Apache\\apache-maven-3.9.11'
 
-        PATH = "C:\\Users\\prave\\Apache\\apache-maven-3.9.11\\bin;C:\\Program Files\\Java\\jdk-26.0.1\\bin;${env.PATH}"
+
+        PATH = "C:\\Users\\prave\\Apache\\apache-maven-3.9.11\\bin;C:\\Program Files\\Java\\jdk-26.0.1\\bin;C:\\Program Files\\Docker\\Docker\\resources\\bin;${env.PATH}"
+
     }
 
     options {
