@@ -1,12 +1,19 @@
+
 pipeline {
     agent any
 
+    environment {
+        JAVA_HOME = 'C:\\Program Files\\Java\\jdk-26.0.1'
+        MAVEN_HOME = 'C:\\Users\\prave\\Apache\\apache-maven-3.9.11'
+        PATH = "C:\\Users\\prave\\Apache\\apache-maven-3.9.11\\bin;C:\\Program Files\\Java\\jdk-26.0.1\\bin;${env.PATH}"
+    }
+
     stages {
 
-        stage('Checkout') {
+        stage('Verify Tools') {
             steps {
-                git branch: 'main',
-                    url: 'https://github.com/Praveen175-web/CloudSentinel.git'
+                bat 'java -version'
+                bat 'mvn -version'
             }
         }
 
